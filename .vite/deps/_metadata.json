@@ -1,0 +1,79 @@
+{
+  "hash": "4d96f0a4",
+  "configHash": "d591ef87",
+  "lockfileHash": "6ef50ccd",
+  "browserHash": "a2aba405",
+  "optimized": {
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "f91f999e",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "05f2c2ed",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "4ff6bc26",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "09ffcb15",
+      "needsInterop": false
+    },
+    "motion/react": {
+      "src": "../../node_modules/motion/dist/es/react.mjs",
+      "file": "motion_react.js",
+      "fileHash": "59bfe473",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "1acb6186",
+      "needsInterop": false
+    },
+    "react-day-picker": {
+      "src": "../../node_modules/react-day-picker/dist/esm/index.js",
+      "file": "react-day-picker.js",
+      "fileHash": "6057b11f",
+      "needsInterop": false
+    },
+    "date-fns": {
+      "src": "../../node_modules/date-fns/index.js",
+      "file": "date-fns.js",
+      "fileHash": "a2f57c8b",
+      "needsInterop": false
+    },
+    "react-day-picker/locale": {
+      "src": "../../node_modules/react-day-picker/dist/esm/locale.js",
+      "file": "react-day-picker_locale.js",
+      "fileHash": "6ac4ddd5",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-TLFTKKCI": {
+      "file": "chunk-TLFTKKCI.js"
+    },
+    "chunk-I7RAPFUK": {
+      "file": "chunk-I7RAPFUK.js"
+    },
+    "chunk-JMLGY4N2": {
+      "file": "chunk-JMLGY4N2.js"
+    },
+    "chunk-I22RYSI2": {
+      "file": "chunk-I22RYSI2.js"
+    },
+    "chunk-2TUXWMP5": {
+      "file": "chunk-2TUXWMP5.js"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, monospace;
+  
+  --color-noee-white: #FFFFFF;
+  --color-noee-blue: #77B8E5;
+  --color-noee-yellow: #F3E727;
+  /** Body / long-form text ink — used across Products, About, Contact, ProductDetail */
+  --color-noee-ink: #0f172a;
+  /** Full slate scale — many utilities referenced these but were missing from theme (Tailwind v4 generates only declared colors) */
+  --color-noee-slate-50: #f8fafc;
+  --color-noee-slate-100: #f1f5f9;
+  --color-noee-slate-200: #e2e8f0;
+  --color-noee-slate-300: #cbd5e1;
+  --color-noee-slate-400: #94a3b8;
+  --color-noee-slate-500: #64748b;
+  --color-noee-slate-600: #475569;
+  --color-noee-slate-700: #334155;
+  --color-noee-slate-800: #1e293b;
+  --color-noee-slate-900: #0f172a;
+}
+
+@layer base {
+  body {
+    @apply bg-noee-white text-noee-slate-900 font-sans selection:bg-noee-yellow selection:text-noee-slate-900;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply backdrop-blur-md bg-white/70 border-b border-noee-slate-100;
+  }
+  
+  .tech-grid {
+    background-image: 
+      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .border-industrial {
+    @apply border border-noee-slate-100;
+  }
+
+  .label-tech {
+    @apply text-[10px] uppercase font-bold tracking-[0.2em] text-noee-slate-400;
+  }
+
+  .animate-grid {
+    animation: moveGrid 15s linear infinite;
+  }
+
+  /* Site-wide ambient background (neutral slate — used by AmbientTechField) */
+  .ambient-vignette {
+    background: radial-gradient(
+      ellipse 88% 72% at 50% 45%,
+      transparent 52%,
+      rgba(15, 23, 42, 0.04) 100%
+    );
+  }
+
+  .ambient-grid {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .ambient-grid-fine {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .ambient-diagonals {
+    background-image: repeating-linear-gradient(
+      -16deg,
+      transparent,
+      transparent 72px,
+      rgba(15, 23, 42, 0.045) 72px,
+      rgba(15, 23, 42, 0.045) 73px
+    );
+  }
+
+  .ambient-scan {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(15, 23, 42, 0.035) 48%,
+      transparent 52%
+    );
+    background-size: 100% 220%;
+    animation: ambientScanDrift 22s ease-in-out infinite alternate;
+  }
+
+  .ambient-field-animated {
+    will-change: transform;
+  }
+
+  /* Full-site canvas: same neutral base as homepage sections (white + faint grid) */
+  .site-canvas {
+    @apply relative isolate min-h-screen flex flex-col bg-noee-white;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.024) 1px, transparent 1px);
+    background-size: 72px 72px;
+    /* `fixed` can break painting/stacking on some mobile browsers — keep scroll for stable layout */
+    background-attachment: scroll;
+  }
+
+  /* react-day-picker — EnglishDateField selected day */
+  .rdp-selected-noee {
+    @apply bg-noee-blue text-noee-slate-900 font-medium;
+  }
+}
+
+@keyframes moveGrid {
+  0% {
+    background-position: center 0;
+  }
+  100% {
+    background-position: center 40px;
+  }
+}
+
+@keyframes ambientScanDrift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scan {
+    animation: none;
+    opacity: 0.06;
+  }
+
+  .site-canvas {
+    background-attachment: scroll;
+  }
+}
